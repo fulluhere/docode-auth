@@ -8,10 +8,17 @@ import aiRoutes from './routes/ai.routes.js';
 
 import cors from 'cors';
 const app = express();
-app.use(cors({
-  origin: "http://localhost:5173", // Vite's default dev port
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://do-code-frontend.vercel.app",
+      "https://onlinejudge.site",
+      "https://www.onlinejudge.site",
+    ],
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(morgan("dev"));
 app.use(cookieParser());
